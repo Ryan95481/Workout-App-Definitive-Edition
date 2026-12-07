@@ -18,6 +18,12 @@ class Session:
         self.exercises = exercises
         self.duration = duration
         self.date = date
+    
+    def __str__(self):
+        return f"Session ID: {self.id},\n Name: {self.name},\n Duration: {self.duration},\n Date: {self.date},\n Exercises: {[exercise.name for exercise in self.exercises]}"    
+    
+    def add_exercise(self, exercise):
+        self.exercises.append(exercise)
 
 
 '''
@@ -37,6 +43,12 @@ class Exercise:
         self.target = target
         self.sets = sets
         
+    def __str__(self):
+        return f"Exercise ID: {self.id},\n Name: {self.name},\n Body Part: {self.bodyPart},\n Target: {self.target},\n Sets: {[f'Set Type: {set.set_type}, Reps: {set.reps}, Weight: {set.weight}' for set in self.sets]}"
+        
+    def add_set(self, set):
+        self.sets.append(set)
+        
 
 '''
     Values:
@@ -51,7 +63,19 @@ class Set:
         self.reps = reps
         self.weight = weight
         
-        
+
+## Example usage of the classes defined above
+session1 = Session(id="01", name="Chest Day", exercises=[], duration=60, date="2023-10-01")
+exercise1 = Exercise(id="01qpYSe", name="Push-Up", bodyPart="Chest", target="Pectorals", sets=[])
+set1 = Set(set_type="Working", reps=12, weight=135)
+set2 = Set(set_type="Working", reps=10, weight=155)
+
+exercise1.add_set(set1)
+exercise1.add_set(set2)
+session1.add_exercise(exercise1)
+
+print (session1)
+print (exercise1)
         
 # ! Alert: this deletes the whole table          → red
 # ? Query: should this be async?                 → blue
